@@ -1,52 +1,26 @@
 (() => {
 
-  /* ===================== NELACOSTE AURORA ===================== */
+  /* ============ NELACOSTE MAJESTIC: плоская тёмная тема окон, без анимаций ============ */
   (function () {
-    var holo = "linear-gradient(90deg,#6ff7d6,#6fb4ff,#b18bff,#ff8fd4,#ffd39a,#6ff7d6)";
-    var base = "rgba(12,13,28,.86)";
-    function list(sel, p) { return sel.split(",").map(function (s) { return p + s.trim(); }).join(","); }
-
-    /* панели: тёмное стекло + бегущая радужная кромка сверху */
-    var panels = list(".modal-container-wrapper,.window-bg,.inventory-main,.inventory-extra__container,.inventory-container__info__container,.inventory-action__modal,.trade__card,.trade-items__container,.manage__container,.stall__goods,.stall__head,.auction--container,.fuel__container,.info-card,.casino-exchange__container,.login-form,.registration-form,.radmir-chat-input__input", "body #app ")
-      + ",body .mods-loader-notification";
-    /* мелкие плашки HUD: переливающаяся рамка */
-    var chips = list(".twenty-six .icon,.twenty-six .bonus,.twenty-six .server-value,.twenty-six .param,.twenty-six .hud-bottom__wanted,.ts-speedometer,.ts-speedometer .speed-wrapper,.hud-radmir-radar", "body #app ")
-      + " ,body .twenty-six .icon,body .twenty-six .bonus,body .twenty-six .server-value,body .twenty-six .param,body .twenty-six .hud-bottom__wanted,body .ts-speedometer,body .ts-speedometer .speed-wrapper";
-    /* выбранное и кнопки: сплошной перламутр */
-    var fills = list(".window-table__item.selected,.window-button:first-child,.window-button:hover,.fuel__button,.trade__button:hover,.craft__result-btn,.inventory-capacity__bar__fill,.inventory-wear__bar__fill,.range-slider-fill,.login-form__button,.authorization-field__button", "body #app ");
-    var fillText = fills.split(",").map(function (s) { return s + "," + s + " *"; }).join(",");
-
+    function list(s) { return s.split(",").map(function (x) { return "body #app " + x; }).join(","); }
+    var panels = list(".modal-container-wrapper,.window-bg,.inventory-main,.inventory-extra__container,.inventory-container__info__container,.inventory-action__modal,.trade__card,.trade-items__container,.manage__container,.stall__goods,.stall__head,.auction--container,.fuel__container,.info-card,.casino-exchange__container,.login-form,.registration-form,.radmir-chat-input__input");
+    var fills = ".window-table__item.selected,.window-button:first-child,.window-button:hover,.fuel__button,.trade__button:hover,.craft__result-btn,.inventory-capacity__bar__fill,.inventory-wear__bar__fill,.range-slider-fill,.login-form__button,.authorization-field__button";
+    var text = fills.split(",").map(function (s) { return "body #app " + s + ",body #app " + s + " *"; }).join(",");
     var css = [
-      "@keyframes aurora-flow{0%{background-position:0% 0%}100%{background-position:200% 0%}}",
-      "@keyframes aurora-edge{0%,100%{border-color:#6ff7d6;box-shadow:0 0 1.2vh rgba(111,247,214,.35)}25%{border-color:#6fb4ff;box-shadow:0 0 1.2vh rgba(111,180,255,.35)}50%{border-color:#b18bff;box-shadow:0 0 1.2vh rgba(177,139,255,.35)}75%{border-color:#ff8fd4;box-shadow:0 0 1.2vh rgba(255,143,212,.35)}}",
-      "@keyframes aurora-text{0%,100%{color:#6ff7d6}25%{color:#6fb4ff}50%{color:#b18bff}75%{color:#ff8fd4}}",
-
-      panels + "{background-color:" + base + "!important;background-image:" + holo + ",linear-gradient(160deg,rgba(111,180,255,.14),rgba(177,139,255,.05) 45%,rgba(255,143,212,.10))!important;background-size:200% .35vh,100% 100%!important;background-repeat:repeat-x,no-repeat!important;background-position:0% 0%;animation:aurora-flow 6s linear infinite!important;border-radius:1.6vh!important;color:#f4f6ff}",
-
-      chips + "{border:.15vh solid #6fb4ff;animation:aurora-edge 6s linear infinite!important}",
-      list(".twenty-six .param,.twenty-six .hud-bottom__wanted,.ts-speedometer,.ts-speedometer .speed-wrapper", "body #app ") + ",body .twenty-six .param,body .twenty-six .hud-bottom__wanted,body .ts-speedometer,body .ts-speedometer .speed-wrapper{background-color:rgba(12,13,28,.62)!important}",
-      "body .twenty-six .param.danger,body #app .twenty-six .param.danger{animation:none!important;border-color:#ff4d5e!important;box-shadow:0 0 1.4vh rgba(255,60,80,.55)!important}",
-
-      fills + "{background-color:#b9c6ff!important;background-image:" + holo + "!important;background-size:200% 100%!important;background-repeat:repeat-x!important;animation:aurora-flow 4s linear infinite!important;border-color:transparent!important}",
-      fillText + "{color:#10122a!important;text-shadow:none!important}",
-
-      "body .ts-speedometer,body .ts-speedometer *{box-sizing:border-box}",
-      "body .twenty-six .money .value,body .twenty-six .server-text span,body .ts-speedometer .speed-value .value,body #app .modal__title,body #app .window__title,body #app .fuel__title{animation:aurora-text 8s linear infinite!important}",
-      "body #app .window-table__item{border-radius:1.2vh}",
-      "body #app .window-table__item:hover:not(.selected){background:rgba(111,180,255,.18)!important}"
+      panels + ",body .mods-loader-notification{background:rgba(15,16,21,.94)!important;border:.1vh solid rgba(255,255,255,.08)!important;border-radius:1vh!important;box-shadow:0 1vh 3vh rgba(0,0,0,.45)!important;color:#fff}",
+      list(fills) + "{background:#e8185a!important;border-color:#e8185a!important}",
+      text + "{color:#fff!important;text-shadow:none!important}",
+      list(".window-table__item") + "{border-radius:.6vh}",
+      list(".window-table__item:hover:not(.selected)") + "{background:rgba(255,255,255,.08)!important}",
+      list(".modal__title,.window__title,.fuel__title") + "{color:#fff!important;text-transform:uppercase}"
     ].join("\n");
-
-    function apply() {
-      var s = document.getElementById("nelacoste-aurora");
-      if (!s) { s = document.createElement("style"); s.id = "nelacoste-aurora"; s.textContent = css; }
-      document.head.appendChild(s); // последним в head, чтобы перебивать остальные стили
-    }
-    apply();
-    setTimeout(apply, 3000);
-    setTimeout(apply, 8000);
+    var s = document.createElement("style");
+    s.textContent = css;
+    document.head.appendChild(s);
+    setTimeout(function () { document.head.appendChild(s); }, 6000);
   })();
 
-  /* ============ AURORA HUD: карточка оружия, радар с часами, круглый спидометр ============ */
+  /* ============ HUD в стиле Majestic (NELACOSTE) ============ */
   (function () {
     if (window.__nlHud) return;
     window.__nlHud = true;
@@ -68,102 +42,101 @@
       wash: ico("M9 3s6 6.500 6 10.500a6 6 0 0 1-12 0C3 9.500 9 3 9 3zM18 10s3 3.500 3 5.500a3 3 0 0 1-4 2.800", 1)
     };
 
-    // циферблат: 0..360 км/ч, дуга от -108 до +108 градусов
-    function dial() {
-      var out = '<circle class="nl-face" cx="100" cy="100" r="97"/>', v, a, p;
-      function pt(deg, r) {
-        var t = deg * Math.PI / 180;
-        return [(100 + r * Math.sin(t)).toFixed(1), (100 - r * Math.cos(t)).toFixed(1)];
-      }
-      for (v = 0; v <= 360; v += 10) {
-        a = -108 + v * 0.6;
-        var big = v % 30 === 0, p1 = pt(a, 93), p2 = pt(a, big ? 85 : 89);
-        out += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="#fff" stroke-opacity="' + (big ? 0.9 : 0.4) + '" stroke-width="' + (big ? 2 : 1) + '"/>';
-        if (big) { p = pt(a, 73); out += '<text x="' + p[0] + '" y="' + (+p[1] + 4) + '" text-anchor="middle">' + v + "</text>"; }
-      }
-      return '<svg class="nl-dial" viewBox="0 0 200 200">' + out +
-        '<g class="nl-needle" transform="rotate(-108 100 100)"><polygon points="96.500,101 99.200,30 100.800,30 103.500,101" fill="#fff"/></g>' +
-        '<circle cx="100" cy="100" r="13" fill="#05060a" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></svg>';
-    }
+    // дуга спидометра: 240 градусов, шкала до 360 км/ч
+    var ARC = "M 30.700 140 A 80 80 0 1 1 169.300 140", ARC_LEN = 335.1;
 
-    function pill(k) { return '<div class="nl-pill nl-' + k + '">' + I[k] + "<span>100</span></div>"; }
+    function stat(k) { return '<div class="nl-stat nl-' + k + '">' + I[k] + '<div class="nl-bar"><i></i></div><span>100</span></div>'; }
     function ind(k) { return '<div class="nl-ind nl-' + k + '">' + I[k] + "</div>"; }
 
     var html =
       '<div class="nl-top">' +
-        '<div class="nl-server nl-line">SERVER <span>01</span></div>' +
-        '<div class="nl-row">' +
-          '<div class="nl-pills">' + pill("health") + pill("hunger") + pill("armour") + pill("breath") + pill("freeze") + "</div>" +
-          '<div class="nl-side">' +
-            '<div class="nl-card nl-line">' +
-              '<div class="nl-gun"><img><div class="nl-ammo"></div></div>' +
-              '<div class="nl-money">$ 0</div>' +
-            "</div>" +
-            '<div class="nl-wanted"></div>' +
-            '<div class="nl-zone">Безопасная зона</div>' +
-          "</div>" +
+        '<div class="nl-head">' +
+          '<div class="nl-brand"><div class="nl-logo">NELA<b>COSTE</b></div><div class="nl-sub"><span class="nl-clock">00:00</span> &#183; <span class="nl-date">01.01</span></div></div>' +
+          '<div class="nl-server">#<span>01</span></div>' +
         "</div>" +
+        '<div class="nl-money">0 <b>$</b></div>' +
+        '<div class="nl-gun"><div class="nl-ammo"><b></b><span></span></div><img></div>' +
+        '<div class="nl-wanted"></div>' +
       "</div>" +
-      '<div class="nl-clock">00:00:00</div>' +
+      '<div class="nl-zone"><i></i>БЕЗОПАСНАЯ ЗОНА</div>' +
+      '<div class="nl-stats">' + stat("health") + stat("armour") + stat("hunger") + stat("breath") + stat("freeze") + "</div>" +
       '<div class="nl-speed">' +
-        '<div class="nl-panel">' +
-          '<div class="nl-inds">' + ind("engine") + ind("lights") + ind("doors") + ind("rem") + "</div>" +
-          '<div class="nl-tank"><div>' + I.fuel + '<span class="nl-fuel">0</span>L</div><div>' + I.wash + '<span class="nl-wash">0</span>%</div></div>' +
-          '<div class="nl-mileage"><span>000000</span> km</div>' +
-        "</div>" +
-        '<div class="nl-gauge">' + dial() +
-          '<div class="nl-turns"><i class="nl-left">&#8592;</i><i class="nl-right">&#8594;</i></div>' +
-          '<div class="nl-digits">000</div><div class="nl-unit">km/h</div>' +
-        "</div>" +
+        '<svg class="nl-arc" viewBox="0 0 200 160">' +
+          '<path d="' + ARC + '" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="10"/>' +
+          '<path class="nl-fill" d="' + ARC + '" fill="none" stroke="#e8185a" stroke-width="10" stroke-dasharray="0 1000"/>' +
+        "</svg>" +
+        '<div class="nl-turns"><i class="nl-left">&#9664;</i><i class="nl-right">&#9654;</i></div>' +
+        '<div class="nl-digits">0</div><div class="nl-unit">КМ/Ч</div>' +
+        '<div class="nl-inds">' + ind("engine") + ind("lights") + ind("doors") + ind("rem") + "</div>" +
+        '<div class="nl-tank"><div>' + I.fuel + '<span class="nl-fuel">0</span> л</div><div>' + I.wash + '<span class="nl-wash">0</span>%</div><div class="nl-mileage"><span>000000</span> км</div></div>' +
       "</div>";
 
-    var box = "background:rgba(14,16,22,.86);";
-    var holo = "linear-gradient(90deg,#6ff7d6,#6fb4ff,#b18bff,#ff8fd4,#ffd39a,#6ff7d6)";
+    var font = "https://mloader-ru.seversystem.ru:2222/GetFont?path=SFPro%2FSF-Pro-Display-";
+    var sh = "text-shadow:0 .15vh .6vh rgba(0,0,0,.85);";
     var css = [
+      "@font-face{font-family:'NL';font-weight:600;src:url('" + font + "Semibold.otf') format('opentype')}",
+      "@font-face{font-family:'NL';font-weight:700;src:url('" + font + "Bold.otf') format('opentype')}",
       "body #app .hud-radmir-info,body #app .hud-radmir-speedometer{display:none!important}",
-      "#nl-hud{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;color:#fff;font-family:'SF Pro',Arial,sans-serif;font-weight:700}",
+
+      /* радар: двигаем только внешний блок, карта внутри обрезается по рамке */
+      "body #app .hud-radmir-radar__radar-border,body #app .hud-radmir-radar__radar-border_new-year,body #app .hud-radmir-radar__radar-border_helloween,body #app .hud-radmir-radar__radar-border-helloween,body #app .hud-radmir-radar__radar-bats,body #app .hud-radmir-radar__safe-zone,body #app .hud-radmir-radar__fishing-zone,body #app .hud-radmir-radar__radar-border_event-danger,body #app .hud-radmir-radar__radar-border_event-activity{display:none!important}",
+      "body #app .hud-radmir-radar{left:2.4vh!important;bottom:6.6vh!important;width:27.778vh!important;height:18.148vh!important;transform:none!important;align-items:flex-start;justify-content:flex-start}",
+      "body #app .hud-radmir-radar__radar{width:27.778vh!important;height:18.148vh!important;border-radius:1.2vh!important}",
+      "body #app .hud-radmir-radar__map{box-sizing:border-box;width:27.778vh!important;height:18.148vh!important;overflow:hidden!important;display:flex;justify-content:center;align-items:center;border-radius:1.2vh!important;border:.25vh solid rgba(12,13,17,.9)!important}",
+      "body #app .hud-hassle-map{width:32vh!important;height:32vh!important}",
+      "body #app .map-mask{border-radius:0!important}",
+
+      "#nl-hud{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;color:#fff;font-family:'NL','Montserrat',Arial,sans-serif;font-weight:700}",
       "#nl-hud *{box-sizing:border-box}",
       "#nl-hud svg{display:block}",
-      "@keyframes nl-flow{0%{background-position:0% 0%}100%{background-position:200% 0%}}",
-      "@keyframes nl-ring{0%,100%{stroke:#6ff7d6}25%{stroke:#6fb4ff}50%{stroke:#b18bff}75%{stroke:#ff8fd4}}",
-      "#nl-hud .nl-line{background-color:rgba(14,16,22,.86);background-image:" + holo + ";background-size:200% .25vh;background-repeat:repeat-x;background-position:0% 100%;animation:nl-flow 6s linear infinite}",
-      "@keyframes nl-flow{0%{background-position:0% 100%}100%{background-position:200% 100%}}",
-      ".nl-top{position:absolute;right:1.8vh;top:1.8vh;display:flex;flex-direction:column;align-items:flex-end}",
-      ".nl-server{font-size:1.8vh;padding:.4vh .8vh .5vh;border-radius:.6vh;margin-bottom:.5vh}",
-      ".nl-row{display:flex;align-items:flex-start}",
-      ".nl-pills{display:flex;flex-direction:column;align-items:flex-end;margin-right:.7vh}",
-      ".nl-pill{" + box + "width:6vh;height:2.5vh;margin-bottom:.65vh;border-radius:.8vh;display:flex;align-items:center;justify-content:center;font-size:1.55vh}",
-      ".nl-pill svg{width:1.7vh;height:1.7vh;margin-right:.45vh}",
-      ".nl-pill.nl-low{color:#ff4d5e}",
-      ".nl-side{width:19.5vh;display:flex;flex-direction:column;align-items:flex-end}",
-      ".nl-card{width:19.5vh;border-radius:1vh;padding:0 .8vh}",
-      ".nl-gun{position:relative;height:11.8vh;display:flex;align-items:center;justify-content:center;border-bottom:.15vh solid rgba(255,255,255,.3)}",
-      ".nl-gun img{width:10.5vh;height:10.5vh}",
-      ".nl-ammo{position:absolute;right:0;bottom:.4vh;font-size:1.4vh}",
-      ".nl-money{text-align:center;font-size:1.8vh;padding:.8vh 0}",
-      ".nl-wanted{font-size:2vh;color:#ffd24a;margin-top:.5vh}",
-      ".nl-zone{display:none;margin-top:.5vh;font-size:1.4vh;padding:.4vh 1vh;border-radius:.8vh;background:rgba(60,140,30,.75)}",
-      ".nl-clock{position:absolute;left:11.5vh;width:25.7vh;bottom:2.6vh;text-align:center;font-size:2.1vh;text-shadow:0 .2vh .5vh #000}",
-      "body #app .hud-radmir-radar,body #app .hud-hassle-map{left:11.5vh!important;bottom:6.4vh!important;width:25.7vh!important;height:16.7vh!important;transform:none!important;border:.45vh solid #07080c!important;border-radius:1.6vh!important;overflow:hidden!important}",
-      ".nl-speed{display:none;position:absolute;right:2.1vh;bottom:2.1vh;width:34vh;height:24.2vh}",
-      ".nl-panel{" + box + "position:absolute;left:0;bottom:0;width:20vh;height:13vh;border-radius:1.4vh}",
-      ".nl-inds{position:absolute;left:1vh;top:1vh}",
-      ".nl-ind{width:2.3vh;height:2.3vh;margin-bottom:.4vh;border-radius:.5vh;background:rgba(255,255,255,.12);padding:.4vh;opacity:.4}",
-      ".nl-ind.nl-on{opacity:1;background:rgba(111,180,255,.55)}",
-      ".nl-ind svg{width:1.5vh;height:1.5vh}",
-      ".nl-tank{position:absolute;left:4.2vh;bottom:3.6vh;width:5.6vh;padding:.3vh .5vh;border-radius:.6vh;background:rgba(255,255,255,.1);font-size:1.25vh}",
-      ".nl-tank div{display:flex;align-items:center}",
-      ".nl-tank svg{width:1.3vh;height:1.3vh;margin-right:.4vh}",
-      ".nl-mileage{position:absolute;left:1vh;bottom:.8vh;padding:.2vh .6vh;border-radius:.6vh;background:rgba(255,255,255,.1);font-size:1.4vh}",
-      ".nl-gauge{position:absolute;right:0;top:0;width:24.2vh;height:24.2vh}",
-      ".nl-dial{width:24.2vh;height:24.2vh}",
-      ".nl-dial text{fill:#fff;font-size:11px;font-weight:700}",
-      ".nl-face{fill:#101218;stroke:#6fb4ff;stroke-width:3;animation:nl-ring 8s linear infinite}",
-      ".nl-turns{position:absolute;left:0;width:100%;top:14vh;text-align:center;font-size:1.8vh}",
-      ".nl-turns i{font-style:normal;margin:0 .4vh;opacity:.3}",
-      ".nl-turns i.nl-on{opacity:1;color:#6ff7a0}",
-      ".nl-digits{position:absolute;left:8.6vh;width:7vh;top:16.6vh;text-align:center;font-size:2.5vh;border-radius:.7vh;background:rgba(255,255,255,.12)}",
-      ".nl-unit{position:absolute;left:0;width:100%;top:20.2vh;text-align:center;font-size:1.3vh}"
+      "#nl-hud b,#nl-hud i{font-style:normal}",
+
+      ".nl-top{position:absolute;right:2.4vh;top:2.2vh;display:flex;flex-direction:column;align-items:flex-end}",
+      ".nl-head{display:flex;align-items:center}",
+      ".nl-brand{display:flex;flex-direction:column;align-items:flex-end}",
+      ".nl-logo{font-size:2.8vh;letter-spacing:.2vh;" + sh + "}",
+      ".nl-logo b{color:#e8185a}",
+      ".nl-sub{font-size:1.25vh;font-weight:600;color:#d5d7de;" + sh + "}",
+      ".nl-server{margin-left:1vh;background:#e8185a;border-radius:.7vh;padding:.9vh 1vh;font-size:1.9vh}",
+      ".nl-money{margin-top:1.4vh;font-size:2.7vh;" + sh + "}",
+      ".nl-money b{color:#52e08a}",
+      ".nl-gun{display:flex;align-items:center;margin-top:1vh}",
+      ".nl-gun img{width:10vh;height:10vh}",
+      ".nl-ammo{display:flex;align-items:flex-end;margin-right:1vh;" + sh + "}",
+      ".nl-ammo b{font-size:3vh}",
+      ".nl-ammo span{font-size:1.6vh;color:#b9bcc6;margin-left:.4vh;margin-bottom:.3vh}",
+      ".nl-wanted{font-size:2.2vh;color:#ffcc33;letter-spacing:.3vh;" + sh + "}",
+
+      ".nl-stats{position:absolute;left:2.4vh;bottom:2.2vh;width:27.778vh;display:flex;justify-content:space-between}",
+      ".nl-stat{flex:1;display:flex;align-items:center;margin-right:1vh;font-size:1.3vh;" + sh + "}",
+      ".nl-stat:last-child{margin-right:0}",
+      ".nl-stat svg{width:1.7vh;height:1.7vh;margin-right:.5vh;flex-shrink:0}",
+      ".nl-bar{flex:1;height:.8vh;border-radius:.4vh;background:rgba(0,0,0,.55);overflow:hidden}",
+      ".nl-bar i{display:block;height:100%;width:100%;background:#e8185a}",
+      ".nl-armour .nl-bar i{background:#4aa8ff}",
+      ".nl-hunger .nl-bar i{background:#ffb02e}",
+      ".nl-breath .nl-bar i{background:#53e0d0}",
+      ".nl-freeze .nl-bar i{background:#bfe4ff}",
+      ".nl-stat span{width:2.4vh;margin-left:.4vh;text-align:right}",
+      ".nl-stat.nl-low span{color:#ff4d5e}",
+
+      ".nl-zone{display:none;position:absolute;left:2.4vh;bottom:25.8vh;align-items:center;font-size:1.3vh;padding:.7vh 1.1vh;border-radius:.6vh;background:rgba(15,16,21,.88)}",
+      ".nl-zone i{width:.9vh;height:.9vh;border-radius:.45vh;background:#52e08a;margin-right:.7vh}",
+
+      ".nl-speed{display:none;position:absolute;right:2.4vh;bottom:2.2vh;width:30vh;height:30vh}",
+      ".nl-arc{position:absolute;left:0;top:0;width:30vh;height:24vh}",
+      ".nl-turns{position:absolute;left:0;width:100%;top:6.4vh;text-align:center;font-size:1.7vh}",
+      ".nl-turns i{margin:0 1.4vh;opacity:.25}",
+      ".nl-turns i.nl-on{opacity:1;color:#52e08a}",
+      ".nl-digits{position:absolute;left:0;width:100%;top:9vh;text-align:center;font-size:7.4vh;line-height:8vh;" + sh + "}",
+      ".nl-unit{position:absolute;left:0;width:100%;top:17.2vh;text-align:center;font-size:1.3vh;color:#b9bcc6;" + sh + "}",
+      ".nl-inds{position:absolute;left:0;width:100%;top:20.6vh;display:flex;justify-content:center}",
+      ".nl-ind{width:3vh;height:3vh;margin:0 .35vh;border-radius:.6vh;background:rgba(15,16,21,.8);padding:.6vh;opacity:.45}",
+      ".nl-ind.nl-on{opacity:1;background:#e8185a}",
+      ".nl-ind svg{width:1.8vh;height:1.8vh}",
+      ".nl-tank{position:absolute;left:0;bottom:0;width:100%;height:4vh;display:flex;align-items:center;justify-content:space-between;padding:0 1.4vh;border-radius:.8vh;background:rgba(15,16,21,.88);font-size:1.35vh}",
+      ".nl-tank div{display:flex;align-items:center;white-space:pre}",
+      ".nl-tank svg{width:1.5vh;height:1.5vh;margin-right:.5vh}"
     ].join("\n");
 
     var root, el = {}, cache = {};
@@ -177,6 +150,7 @@
         var p = q(".nl-" + name);
         p.style.display = show ? "flex" : "none";
         p.querySelector("span").textContent = Math.round(value);
+        p.querySelector(".nl-bar i").style.width = Math.max(0, Math.min(100, value)) + "%";
         p.classList.toggle("nl-low", low);
       });
     }
@@ -188,8 +162,8 @@
 
       var h = +info.health || 0, f = +info.hunger || 0, a = +info.armour || 0;
       param("health", h, true, h <= 25);
-      param("hunger", f, true, f <= 25);
       param("armour", a, true, false);
+      param("hunger", f, true, f <= 25);
       var br = info.breath === undefined ? 100 : +info.breath;
       param("breath", br, br < 100, br <= 25);
       param("freeze", +info.freeze || 0, on(info.isShowFreeze), false);
@@ -197,20 +171,25 @@
       var w = +info.weapon || 0;
       // картинки оружия берутся из самой игры
       set("weapon", w, function () { var img = q(".nl-gun img"); img.style.display = ""; img.src = "images/hud/" + w + ".png"; });
-      set("ammo", w >= 16 ? (info.ammoInClip || 0) + " / " + (info.totalAmmo || 0) : "", function (v) { q(".nl-ammo").textContent = v; });
-      set("money", +info.money || 0, function (v) { q(".nl-money").textContent = "$ " + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "."); });
+      set("ammo", w >= 16 ? (info.ammoInClip || 0) + "|" + (info.totalAmmo || 0) : "", function (v) {
+        var x = v.split("|");
+        q(".nl-ammo b").textContent = x[0];
+        q(".nl-ammo span").textContent = v ? "/ " + x[1] : "";
+      });
+      set("money", +info.money || 0, function (v) { q(".nl-money").innerHTML = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " <b>$</b>"; });
       set("wanted", Math.max(0, Math.min(6, +info.wanted || 0)), function (v) { q(".nl-wanted").textContent = new Array(v + 1).join("\u2605"); });
 
       var d = new Date();
-      set("clock", two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()), function (v) { q(".nl-clock").textContent = v; });
+      set("clock", two(d.getHours()) + ":" + two(d.getMinutes()), function (v) { q(".nl-clock").textContent = v; });
+      set("date", two(d.getDate()) + "." + two(d.getMonth() + 1), function (v) { q(".nl-date").textContent = v; });
 
       var sp = hud.speedometer || {}, p = sp.params || {};
       set("car", on(p.show), function (v) { q(".nl-speed").style.display = v ? "block" : "none"; });
       if (!on(p.show)) return;
       var v = Math.max(0, Math.round(+p.speed || 0));
       set("speed", v, function () {
-        q(".nl-needle").setAttribute("transform", "rotate(" + (-108 + Math.min(v, 360) * 0.6) + " 100 100)");
-        q(".nl-digits").textContent = ("00" + v).slice(-Math.max(3, String(v).length));
+        q(".nl-fill").setAttribute("stroke-dasharray", (ARC_LEN * Math.min(v, 360) / 360).toFixed(1) + " 1000");
+        q(".nl-digits").textContent = v;
       });
       var fuel = Math.floor(+p.fuel || 0);
       if (sp.maxFuel) fuel = Math.min(fuel, sp.maxFuel);
@@ -237,12 +216,12 @@
       ["showGreenZoneTab", "hideGreenZoneTab"].forEach(function (name, i) {
         var original = hud[name];
         hud[name] = function () {
-          q(".nl-zone").style.display = i === 0 ? "block" : "none";
+          q(".nl-zone").style.display = i === 0 ? "flex" : "none";
           if (typeof original === "function") return original.apply(this, arguments);
         };
       });
 
-      setInterval(function () { try { update(); } catch (e) { console.log("[AuroraHud] " + e); } }, 50);
+      setInterval(function () { try { update(); } catch (e) { console.log("[NelacosteHud] " + e); } }, 50);
     }
 
     var wait = setInterval(function () {
@@ -254,7 +233,7 @@
   })();
 
   const n = "https://mloader-ru.seversystem.ru:2222";
-  const a = "NELACOSTE AURORA";
+  const a = "NELACOSTE MAJESTIC";
 
   function r(e) {
     return `${n}/GetFont?path=${encodeURIComponent(e)}`;
@@ -5587,7 +5566,7 @@
       s = o(145),
       l = o.n(s);
 
-    window.scriptName = "NELACOSTE AURORA";
+    window.scriptName = "NELACOSTE MAJESTIC";
 
     const c = {
       hud: {
